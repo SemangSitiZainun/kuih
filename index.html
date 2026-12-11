@@ -308,7 +308,7 @@ $('#dgo').onclick=async()=>{
 /* Cetak */
 function doPrint(html){ $('#printArea').innerHTML=html; setTimeout(()=>window.print(),80); }
 function printReceipt(o){
-  doPrint(`<div class="rc"><h1>KUIH SEMANG</h1><div>Resit tempahan</div>
+  doPrint(`<div class="rc"><h1>KUIH SEMANG</h1><div>Siti Zainun binti Shaikh Mahmud</div><div>292 Kampung Rhu Renggeh,21600 Marang Terengganu</div><div>Resit tempahan</div>
   <div class="meta"><span>ID: <b>${esc(o.id)}</b></span><span>Dibuat: ${esc(o.created)}</span></div>
   <p><b>${esc(o.name)}</b><br>${esc(o.phone)}<br>${esc(o.address).replace(/\n/g,'<br>')}</p>
   <p style="margin:10px 0">Tarikh tempahan: <b>${esc(o.date)}</b> &nbsp; Status: ${esc(o.status)}</p>
