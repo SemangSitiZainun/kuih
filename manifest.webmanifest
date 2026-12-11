@@ -1,0 +1,16 @@
+{
+  "name": "Admin Kuih Semang",
+  "short_name": "Admin Kuih",
+  "description": "Urus tempahan Kuih Semang",
+  "lang": "ms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F2E8",
+  "theme_color": "#3B2A20",
+  "icons": [
+    { "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzdyOKspLH21VkLaVwyQTTKzkPrYBXZ89sOdb2RwxPYp-puNtp4pDuyaQ&s=10", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzdyOKspLH21VkLaVwyQTTKzkPrYBXZ89sOdb2RwxPYp-puNtp4pDuyaQ&s=10", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
