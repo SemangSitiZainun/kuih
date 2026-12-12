@@ -168,11 +168,11 @@ tr:last-child td{border-bottom:0}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwvjWaRXWmMtr2par6-J5AL6a6hycUbl5yQ1O7CWOzZz4QYjJUWlclMj1kBe2h-62G0/exec';   // URL yang sama dengan website pelanggan
+const API_URL = 'https://script.google.com/macros/s/AKfycbxi1OUrvpFVur3e55rbqlGmVDGClLC4TNsJYADip2CSrpAFrDL7AAumdnoBIpPA-D2-/exec';   // URL yang sama dengan website pelanggan
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rm = n => 'RM' + Number(n).toFixed(2);
-let token = sessionStorage.getItem('ks_token'), orders = [], editId = null, delId = null;
+let loaded = false, baseTitle = document.title, token = sessionStorage.getItem('ks_token'), orders = [], editId = null, delId = null;
 
 function toast(t, err){ const e=$('#toast'); e.textContent=t; e.className='toast on'+(err?' err':''); clearTimeout(toast.t); toast.t=setTimeout(()=>e.className='toast',3500); }
 async function api(body){
@@ -211,7 +211,7 @@ $('#out').onclick=()=>logout();
 function start(){ $('#login').style.display='none'; $('#app').classList.add('on'); load(); }
 async function load(){
   $('#load').style.display='block';
-  try{ const d=await api({action:'list'}); if(!d.ok) throw new Error(d.error); orders=d.orders; renderAll(); }
+  try{ const d=await api({action:'list'}); if(!d.ok) throw new Error(d.error); orders=d.orders; loaded=true; renderAll(); }
   catch(err){ toast(err.message||'Gagal memuatkan data.',true); }
   $('#load').style.display='none';
 }
@@ -317,6 +317,17 @@ $('#exp').onclick=()=>{
   a.download='tempahan-kuih-semang-'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); URL.revokeObjectURL(a.href);
 };
 
+/* Semak tempahan baharu setiap 60 saat semasa dashboard dibuka */
+setInterval(async()=>{
+  if(!token||!loaded||!$('#app').classList.contains('on')) return;
+  try{
+    const d=await api({action:'list'}); if(!d.ok) return;
+    const seen=new Set(orders.map(o=>o.id)), fresh=d.orders.filter(o=>!seen.has(o.id));
+    orders=d.orders; renderAll();
+    if(fresh.length){ toast(fresh.length+' tempahan baharu masuk'); document.title='('+fresh.length+') '+baseTitle; }
+  }catch(_){}
+},60000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) document.title=baseTitle; });
 if(token) start();
 </script>
 </body>
