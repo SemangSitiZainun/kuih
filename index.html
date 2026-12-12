@@ -5,15 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin | Kuih Semang</title>
-<meta name="theme-color" content="#3B2A20">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Admin Kuih Semang">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzdyOKspLH21VkLaVwyQTTKzkPrYBXZ89sOdb2RwxPYp-puNtp4pDuyaQ&s=10">
-<link rel="apple-touch-icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzdyOKspLH21VkLaVwyQTTKzkPrYBXZ89sOdb2RwxPYp-puNtp4pDuyaQ&s=10">
-
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#F7F2E8;--brown:#3B2A20;--beige:#E8DCC8;--green:#6B7F5E;--green-d:#566849;--line:#DDD0BA;--muted:#7A6A5D;--err:#A33A2B}
@@ -86,16 +77,6 @@ tr:last-child td{border-bottom:0}
  main{padding:18px 14px}.stats{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.filters>:first-child{grid-column:1/-1}
 }
 @media(max-width:520px){.g2{grid-template-columns:1fr}.top h2{font-size:1.5rem}}
-/* ===== POPUP PASANG APP ===== */
-.pwa{align-items:flex-end}
-@media(min-width:600px){.pwa{align-items:center}}
-.pwa .mbox{width:min(400px,100%);text-align:center;padding:30px 26px 24px;animation:up .28s ease-out}
-.pwa .ico{width:84px;height:84px;border-radius:20px;object-fit:cover;margin:0 auto 14px;display:block;border:1px solid var(--line);box-shadow:0 6px 18px rgba(59,42,32,.18);background:var(--beige)}
-.pwa h3{margin-bottom:6px}
-.pwa p{color:var(--muted);margin-bottom:18px}
-.pwa .col{display:grid;gap:8px}
-.pwa ol{text-align:left;margin:0 0 16px 20px;color:var(--brown)}.pwa ol li{margin-bottom:6px}
-@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 /* ===== CETAKAN ===== */
 @media print{
  body{background:#fff;color:#000}
@@ -166,12 +147,13 @@ tr:last-child td{border-bottom:0}
     <div class="g2"><div><label>Nama</label><input id="e-name" required></div><div><label>Telefon</label><input id="e-phone" required></div></div>
     <div class="g2"><div><label>Tarikh tempahan</label><input id="e-date" type="date" required></div>
       <div><label>Status</label><select id="e-status"><option>Baharu</option><option>Diproses</option><option>Selesai</option><option>Dibatalkan</option></select></div></div>
-    <div class="g2"><div><label>Produk</label><select id="e-product"><option>Kuih Semang Biasa</option><option>Kuih Semang Nisan</option></select></div>
-      <div><label>Bekas</label><input id="e-qty" type="number" min="1" max="100" required></div></div>
+    <div class="g2"><div><label>Bekas Kuih Semang Gula (RM5)</label><input id="e-gula" type="number" min="0" inputmode="numeric" required></div>
+      <div><label>Bekas Kuih Semang Nisan (RM6)</label><input id="e-nisan" type="number" min="0" inputmode="numeric" required></div></div>
     <div><label>Variasi / warna</label><input id="e-variant" required></div>
+    <div><label>Kaedah terima</label><select id="e-method"><option value="">-</option><option>Self Pick Up</option><option>COD</option></select></div>
     <div><label>Alamat</label><textarea id="e-address" required></textarea></div>
     <div><label>Catatan</label><textarea id="e-note"></textarea></div>
-    <p class="sub">Jumlah dikira semula secara automatik (RM6.00 x bekas).</p>
+    <p class="sub">Jumlah dikira semula secara automatik (Gula RM5.00, Nisan RM6.00 sebekas). Kemas kini teks variasi jika bilangan bekas berubah.</p>
     <div class="mf"><button type="button" class="btn ghost" data-close>Batal</button><button class="btn" id="esave">Simpan</button></div>
   </form>
 </div></div>
@@ -182,25 +164,11 @@ tr:last-child td{border-bottom:0}
   <div class="mf"><button class="btn ghost" data-close>Batal</button><button class="btn danger" id="dgo">Ya, padam</button></div>
 </div></div>
 
-<div class="modal pwa" id="pwa" role="dialog" aria-modal="true" aria-labelledby="pwa-t"><div class="mbox">
-  <img class="ico" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzdyOKspLH21VkLaVwyQTTKzkPrYBXZ89sOdb2RwxPYp-puNtp4pDuyaQ&s=10" alt="Ikon Admin Kuih Semang">
-  <h3 id="pwa-t">Muat turun aplikasi Admin</h3>
-  <div id="pwa-android">
-    <p>Pasang Admin Kuih Semang di telefon atau komputer anda. Buka terus dari skrin utama tanpa perlu cari pautan.</p>
-    <div class="col"><button class="btn" id="pwa-go">Muat turun</button><button class="btn ghost" data-pwa-later>Nanti sahaja</button></div>
-  </div>
-  <div id="pwa-ios" style="display:none">
-    <p>Untuk iPhone / iPad, pasang melalui Safari:</p>
-    <ol><li>Tekan butang <b>Kongsi</b> (ikon kotak dengan anak panah ke atas).</li><li>Pilih <b>Tambah ke Skrin Utama</b>.</li><li>Tekan <b>Tambah</b>.</li></ol>
-    <button class="btn ghost" data-pwa-later style="width:100%">Faham</button>
-  </div>
-</div></div>
-
 <div id="printArea"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbyjoLwCD8gu500HbsAfFd5uloh0wyfFwe4Pi8B8OiayC9y06aWfyULjiIOakzHClrvx/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwvjWaRXWmMtr2par6-J5AL6a6hycUbl5yQ1O7CWOzZz4QYjJUWlclMj1kBe2h-62G0/exec';   // URL yang sama dengan website pelanggan
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rm = n => 'RM' + Number(n).toFixed(2);
@@ -214,6 +182,14 @@ async function api(body){
   return d;
 }
 
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* Jika jawapan pelayan tidak dapat dibaca, semak keadaan sebenar dalam Sheets sebelum melapor ralat */
+async function verified(run, check){
+  try{ const d=await run(); if(!d.ok) throw new Error((d.error||'Gagal')+(d.detail?' ('+d.detail+')':'')); return; }
+  catch(e){ if(!(e instanceof TypeError||e instanceof SyntaxError)) throw e;
+    for(let k=0;k<3;k++){ await sleep(1500); try{ const d=await api({action:'list'}); if(d.ok&&check(d.orders)) return; }catch(_){} }
+    throw new Error('Tindakan tidak dapat disahkan. Sila muat semula dan semak senarai.'); }
+}
 /* Log masuk */
 $('#lf').addEventListener('submit', async e=>{
   e.preventDefault(); const b=$('#lb'); b.disabled=true; b.textContent='Menyemak...'; $('#le').textContent='';
@@ -248,11 +224,12 @@ document.querySelectorAll('aside [data-v]').forEach(b=>b.onclick=()=>{
 });
 
 /* Paparan */
+const bekasText=o=>[o.gula?'Gula '+o.gula:'',o.nisan?'Nisan '+o.nisan:''].filter(Boolean).join(' / ');
 const rowHead = '<thead><tr><th>ID & tarikh</th><th>Pelanggan</th><th>Produk</th><th>Bekas</th><th>Jumlah</th><th>Status</th><th></th></tr></thead>';
 function row(o){
   return `<tr><td><b>${esc(o.id)}</b><div class="sub">${esc(o.date)}</div></td>
-  <td>${esc(o.name)}<div class="sub">${esc(o.phone)}</div><div class="sub">${esc(o.address)}</div>${o.note?`<div class="sub">Nota: ${esc(o.note)}</div>`:''}</td>
-  <td>${esc(o.product)}<div class="sub">${esc(o.variant)}</div></td><td>${o.qty}</td><td>${rm(o.total)}</td>
+  <td>${esc(o.name)}<div class="sub">${esc(o.phone)} &middot; ${esc(o.method||"-")}</div><div class="sub">${esc(o.address)}</div>${o.note?`<div class="sub">Nota: ${esc(o.note)}</div>`:''}</td>
+  <td>${esc(o.product)}<div class="sub">${esc(o.variant)}</div></td><td>${o.qty}<div class="sub">${bekasText(o)}</div></td><td>${rm(o.total)}</td>
   <td><span class="badge b-${esc(o.status)}">${esc(o.status)}</span></td>
   <td><div class="acts"><button class="btn sm ghost" data-a="edit" data-id="${esc(o.id)}">Edit</button><button class="btn sm ghost" data-a="rc" data-id="${esc(o.id)}">Resit</button><button class="btn sm ghost" data-a="del" data-id="${esc(o.id)}">Padam</button></div></td></tr>`;
 }
@@ -283,14 +260,14 @@ document.addEventListener('click',e=>{
 /* Edit */
 function openEdit(o){
   editId=o.id; $('#eid').textContent=o.id;
-  ['name','phone','date','product','qty','variant','address','note','status'].forEach(k=>$('#e-'+k).value=o[k]);
+  ['name','phone','date','gula','nisan','variant','method','address','note','status'].forEach(k=>$('#e-'+k).value=o[k]);
   $('#em').classList.add('on');
 }
 $('#ef').addEventListener('submit', async e=>{
   e.preventDefault(); const b=$('#esave'); b.disabled=true; b.textContent='Menyimpan...';
-  const o={id:editId}; ['name','phone','date','product','qty','variant','address','note','status'].forEach(k=>o[k]=$('#e-'+k).value);
-  try{ const d=await api({action:'update',order:o}); if(!d.ok) throw new Error(d.error);
-    $('#em').classList.remove('on'); toast('Tempahan dikemas kini.'); await load(); }
+  const o={id:editId}; ['name','phone','date','gula','nisan','variant','method','address','note','status'].forEach(k=>o[k]=$('#e-'+k).value);
+  try{ await verified(()=>api({action:'update',order:o}), l=>l.some(x=>x.id===o.id&&x.name===o.name&&x.status===o.status&&x.gula===(+o.gula)&&x.nisan===(+o.nisan)));
+    $('#em').classList.remove('on'); toast('Tempahan Berjaya Dikemas Kini'); await load(); }
   catch(err){ toast(err.message||'Gagal menyimpan.',true); }
   b.disabled=false; b.textContent='Simpan';
 });
@@ -299,70 +276,48 @@ $('#ef').addEventListener('submit', async e=>{
 function openDel(o){ delId=o.id; $('#dtext').textContent=`${o.id} atas nama ${o.name} akan dipadam.`; $('#dm').classList.add('on'); }
 $('#dgo').onclick=async()=>{
   const b=$('#dgo'); b.disabled=true; b.textContent='Memadam...';
-  try{ const d=await api({action:'delete',id:delId}); if(!d.ok) throw new Error(d.error);
-    $('#dm').classList.remove('on'); toast('Tempahan dipadam.'); await load(); }
+  try{ const id=delId; await verified(()=>api({action:'delete',id}), l=>!l.some(x=>x.id===id));
+    $('#dm').classList.remove('on'); toast('Tempahan Berjaya Dipadam'); await load(); }
   catch(err){ toast(err.message||'Gagal memadam.',true); }
   b.disabled=false; b.textContent='Ya, padam';
 };
 
 /* Cetak */
 function doPrint(html){ $('#printArea').innerHTML=html; setTimeout(()=>window.print(),80); }
+function receiptRows(o){
+  const lines=String(o.variant).split(' | '), gl=lines.filter(x=>!/^Nisan/.test(x)), nl=lines.filter(x=>/^Nisan/.test(x));
+  const row=(name,det,q,u)=>`<tr><td>${name}<br><small>${det.map(esc).join('<br>')}</small></td><td>${q}</td><td>${rm(u)}</td><td>${rm(q*u)}</td></tr>`;
+  return (o.gula?row('Kuih Semang Gula',gl,o.gula,5):'')+(o.nisan?row('Kuih Semang Nisan',nl,o.nisan,6):'');
+}
 function printReceipt(o){
-  doPrint(`<div class="rc"><h1>KUIH SEMANG</h1><div>Siti Zainun binti Shaikh Mahmud</div><div>292 Kampung Rhu Renggeh,21600 Marang Terengganu</div><div>Resit tempahan</div>
+  doPrint(`<div class="rc"><h1>Kuih Semang</h1><div>Siti Zainun binti Shaikh Mahmud<br>292 Kampung Rhu Renggeh,<br>21600 Marang Terengganu.</div>
   <div class="meta"><span>ID: <b>${esc(o.id)}</b></span><span>Dibuat: ${esc(o.created)}</span></div>
   <p><b>${esc(o.name)}</b><br>${esc(o.phone)}<br>${esc(o.address).replace(/\n/g,'<br>')}</p>
-  <p style="margin:10px 0">Tarikh tempahan: <b>${esc(o.date)}</b> &nbsp; Status: ${esc(o.status)}</p>
+  <p style="margin:10px 0">Tarikh tempahan: <b>${esc(o.date)}</b> &nbsp; Status: ${esc(o.status)} &nbsp; Kaedah: ${esc(o.method||'-')}</p>
   <table><thead><tr><th>Item</th><th>Bekas</th><th>Harga</th><th>Jumlah</th></tr></thead>
-  <tbody><tr><td>${esc(o.product)}<br><small>${esc(o.variant)}</small></td><td>${o.qty}</td><td>RM6.00</td><td>${rm(o.total)}</td></tr></tbody></table>
+  <tbody>${receiptRows(o)}</tbody></table>
   ${o.note?`<p style="margin-top:10px">Catatan: ${esc(o.note)}</p>`:''}
-  <div class="tot">Jumlah: ${rm(o.total)}</div><div class="ft">Terima kasih kerana memilih Kuih Semang.</div></div>`);
+  <div class="tot">Jumlah: ${rm(o.total)}</div><div class="ft"><b>TERIMA KASIH KERANA MEMBELI KUIH SEMANG KAMI</b>${o.method==='COD'?'<br><br>Harga penghantaran berdasarkan harga pasaran (mengikut berat jumlah). Sila hubungi <a href="https://wa.me/60139770011" style="color:#1a56c4">Hj.lan</a> untuk maklumat COD.':''}</div></div>`);
 }
 $('#printList').onclick=()=>{
   const l=filtered(); if(!l.length) return toast('Tiada tempahan untuk dicetak.',true);
   doPrint(`<div class="pl"><h1>Senarai Tempahan Kuih Semang</h1><p>Dicetak: ${new Date().toLocaleString('ms-MY')} &middot; ${l.length} tempahan &middot; Jumlah ${rm(l.reduce((a,o)=>a+o.total,0))}</p>
   <table><thead><tr><th>ID</th><th>Tarikh</th><th>Nama</th><th>Telefon</th><th>Produk / variasi</th><th>Bekas</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>
-  ${l.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.date)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.product)}<br>${esc(o.variant)}</td><td>${o.qty}</td><td>${rm(o.total)}</td><td>${esc(o.status)}</td></tr>`).join('')}
+  ${l.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.date)}</td><td>${esc(o.name)}</td><td>${esc(o.phone)}</td><td>${esc(o.product)}<br>${esc(o.variant)}</td><td>${bekasText(o)}</td><td>${rm(o.total)}</td><td>${esc(o.status)}</td></tr>`).join('')}
   </tbody></table></div>`);
 };
 
 /* Eksport (CSV, boleh dibuka terus di Excel) */
 $('#exp').onclick=()=>{
   const l=filtered(); if(!l.length) return toast('Tiada data untuk dieksport.',true);
-  const h=['ID','Dibuat','Nama','Telefon','Tarikh Tempahan','Produk','Variasi','Bekas','Jumlah (RM)','Alamat','Catatan','Status'];
+  const h=['ID','Dibuat','Nama','Telefon','Tarikh Tempahan','Produk','Kaedah','Variasi','Bekas Gula','Bekas Nisan','Jumlah (RM)','Alamat','Catatan','Status'];
   const c=v=>'"'+String(v).replace(/"/g,'""')+'"';
-  const csv='\ufeff'+[h,...l.map(o=>[o.id,o.created,o.name,"'"+o.phone,o.date,o.product,o.variant,o.qty,o.total.toFixed(2),o.address,o.note,o.status])].map(r=>r.map(c).join(',')).join('\r\n');
+  const csv='\ufeff'+[h,...l.map(o=>[o.id,o.created,o.name,"'"+o.phone,o.date,o.product,o.method||'',o.variant,o.gula,o.nisan,o.total.toFixed(2),o.address,o.note,o.status])].map(r=>r.map(c).join(',')).join('\r\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   a.download='tempahan-kuih-semang-'+new Date().toISOString().slice(0,10)+'.csv'; a.click(); URL.revokeObjectURL(a.href);
 };
 
 if(token) start();
-
-/* ===== Pasang app (PWA) ===== */
-(function(){
-  const box=$('#pwa'), KEY='ks_pwa_skip', SKIP_DAYS=3;
-  let deferred=null;
-  const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  const skipped=()=>{ try{ return Date.now()<Number(localStorage.getItem(KEY)||0); }catch(e){ return false; } };
-  const later=()=>{ try{ localStorage.setItem(KEY,Date.now()+SKIP_DAYS*864e5); }catch(e){} box.classList.remove('on'); };
-  function show(){ if(standalone()||skipped()) return; box.classList.add('on'); }
-
-  if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-
-  addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; $('#pwa-android').style.display=''; $('#pwa-ios').style.display='none'; setTimeout(show,1200); });
-  addEventListener('appinstalled',()=>{ deferred=null; box.classList.remove('on'); toast('Aplikasi berjaya dipasang.'); });
-
-  if(ios && !standalone()){ $('#pwa-android').style.display='none'; $('#pwa-ios').style.display=''; setTimeout(show,1500); }
-
-  $('#pwa-go').onclick=async()=>{
-    if(!deferred) return;
-    box.classList.remove('on'); deferred.prompt();
-    const r=await deferred.userChoice; deferred=null;
-    if(r.outcome!=='accepted') later();
-  };
-  document.querySelectorAll('[data-pwa-later]').forEach(b=>b.addEventListener('click',later));
-  box.addEventListener('click',e=>{ if(e.target===box) later(); });
-})();
 </script>
 </body>
 </html>
